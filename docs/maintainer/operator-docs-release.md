@@ -71,7 +71,7 @@ engine and installing UI dependencies, build and serve the release app in one
 terminal. In PowerShell set `$env:CHOPPER_DOCS_ORIGIN` before invoking npm.
 
 ```sh
-CHOPPER_DOCS_ORIGIN=https://chopper-docs.pages.dev npm --prefix ui run build:hosted
+CHOPPER_DOCS_ORIGIN=https://chopper-docs.josh-343.workers.dev npm --prefix ui run build:hosted
 npm --prefix ui run serve:hosted
 ```
 
@@ -79,7 +79,7 @@ In another terminal, check the app's docs links, **Try a sample** button,
 and seven-file build inventory.
 
 ```sh
-node scripts/test-hosted-docs-link.mjs http://127.0.0.1:8421 https://chopper-docs.pages.dev
+node scripts/test-hosted-docs-link.mjs http://127.0.0.1:8421 https://chopper-docs.josh-343.workers.dev
 ```
 
 Development builds link to the repository guides when `CHOPPER_DOCS_ORIGIN`
@@ -92,47 +92,55 @@ post-publication acceptance.
 
 ## Publish after approval and public release
 
-The docs ship separately to the Cloudflare Pages Direct Upload project
-`chopper-docs`, production branch `main`. A version lands at
-`https://chopper-docs.pages.dev/versions/VERSION/`. The homepage lists all
+The docs ship separately to the `chopper-docs` Cloudflare Worker. A version lands at
+`https://chopper-docs.josh-343.workers.dev/versions/VERSION/`. The homepage lists all
 published docs versions and `/latest` points to the highest stable version.
 
 GitHub Actions is disabled at the repository level. Use the local publication
-path. Log in to Wrangler for the account that owns the docs project
-or supply an account-scoped Pages Edit token through the environment.
-From the approved checkout, fetch the public tags and run the following.
+path. Log in to Wrangler for the account that owns the Worker
+or supply an account-scoped Workers Scripts Edit token through the environment.
+From the approved publishing checkout with the Workers configuration, fetch the
+public tags and run the following.
 `build:published` verifies the requested release against GitHub, then bundles
 every published stable release at v0.5.0 or later and validates it before upload.
-The checkout and toolchain used for publishing should match the qualified
-candidate. Use the same commands for a retry, with the intended release tag.
+Use the qualified publishing checkout and toolchain. For a retry, use the same
+commands with the intended release tag. The build reads the operator content
+from the published tags.
 Keep only one local docs deployment in progress at a time.
 
 ```sh
 tag=v0.6.6
 git fetch --tags origin &&
-test "$(git rev-parse HEAD)" = "$(git rev-parse "${tag}^{commit}")" &&
 npm --prefix docs-site run build:published -- "$tag" &&
 npm --prefix docs-site run smoke &&
-(cd docs-site && npm exec -- wrangler pages deploy dist --project-name chopper-docs --branch main)
+(cd docs-site && npm exec -- wrangler deploy)
 ```
 
-Keep the previous deployment ID and the new deployment output with the
+Keep the previous Worker version ID and the new deployment output with the
 qualified build's `docs-site/dist/versions.json`. Verify the live manifest bytes,
 version landing page, deep link, search and release app link before marking
 the release complete.
 
 ```sh
-curl --fail --silent --show-error https://chopper-docs.pages.dev/versions.json -o /tmp/chopper-docs-live.json
+curl --fail --silent --show-error https://chopper-docs.josh-343.workers.dev/versions.json -o /tmp/chopper-docs-live.json
 cmp docs-site/dist/versions.json /tmp/chopper-docs-live.json
-npm --prefix docs-site run smoke -- https://chopper-docs.pages.dev
-node scripts/test-hosted-docs-link.mjs https://chopper-1rx.pages.dev/ https://chopper-docs.pages.dev
+npm --prefix docs-site run smoke -- https://chopper-docs.josh-343.workers.dev
+node scripts/test-hosted-docs-link.mjs https://chopper.josh-343.workers.dev/ https://chopper-docs.josh-343.workers.dev
 ```
 
 If a build fails, leave the current deployment in place. If a new deployment
 fails its live checks and needs immediate rollback, restore the previous
-production deployment in the docs project's Cloudflare Pages dashboard. Verify
+version from the Worker's Deployments tab in Cloudflare. Verify
 the restored manifest and deep links, then retry from the approved public tags.
 A rollback temporarily restores the set of versions in the selected deployment.
+
+The original `chopper-docs.pages.dev` origin redirects to the Worker.
+For an existing app bundle that embeds the original origin, pass both docs
+origins to the link smoke test.
+
+```sh
+node scripts/test-hosted-docs-link.mjs https://chopper.josh-343.workers.dev/ https://chopper-docs.pages.dev https://chopper-docs.josh-343.workers.dev
+```
 
 ## Automatic publication
 
@@ -143,8 +151,7 @@ rebuilds the full live version set each time, so retrying an older tag keeps
 newer versions and the latest pointer. The [docs check workflow](../../.github/workflows/docs-check.yml)
 builds the candidate without a browser engine or deployment credentials.
 
-The repository settings are `CLOUDFLARE_DOCS_ACCOUNT_ID` and
-`CLOUDFLARE_DOCS_PROJECT` in Actions variables and
-`CLOUDFLARE_DOCS_API_TOKEN` in Actions secrets. Create a custom token with
-**Account → Cloudflare Pages → Edit**, scoped to the owning account.
-[Cloudflare Pages Direct Upload with CI](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/)
+The repository uses the `CLOUDFLARE_DOCS_ACCOUNT_ID` Actions variable and
+the `CLOUDFLARE_DOCS_WORKERS_API_TOKEN` Actions secret. Scope the token
+to the owning account and grant Workers Scripts Edit.
+[Cloudflare Workers deployment with GitHub Actions](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/)

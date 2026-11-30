@@ -430,6 +430,8 @@ try {
     assert.equal(await runHelp.getAttribute('open'), '');
     assert.equal((await page.goto(origin + base + 'browser#checking-a-hosted-export-after-interruption'))?.status(), 200);
     await page.locator('h2#checking-a-hosted-export-after-interruption').waitFor();
+    // The server-rendered controls are visible before VitePress attaches handlers.
+    await page.waitForFunction(() => Boolean(document.querySelector('#app')?.__vue_app__));
     const sidebar = page.locator('#VPSidebarNav');
     const picker = sidebar.getByRole('link', { name: 'Choosing an output folder', exact: true });
     const browserGuide = sidebar.getByRole('link', { name: 'Browser exports', exact: true });
@@ -495,9 +497,15 @@ try {
     console.log(`Verified ${version} landing, version navigation, sidebar anchors, deep link and search at ${origin}`);
   }
   if (live) {
-    const alias = await fetch(origin + '/latest', { redirect: 'manual' });
-    assert.equal(alias.status, 302);
-    assert.equal(new URL(alias.headers.get('location'), origin).pathname, `/versions/${latest}/`);
+    for (const path of ['', '/browser']) {
+      const alias = await fetch(origin + '/latest' + path, { redirect: 'manual' });
+      assert.equal(alias.status, 302);
+      assert.equal(new URL(alias.headers.get('location'), origin).pathname,
+        `/versions/${latest}/${path.slice(1)}`);
+    }
+    const missing = await fetch(origin + '/versions/__missing__/');
+    assert.equal(missing.status, 404);
+    assert.match(await missing.text(), /Browse Chopper documentation versions/);
   }
 } finally {
   await browser?.close();

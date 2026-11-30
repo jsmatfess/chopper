@@ -60,7 +60,7 @@ function content(source, name) {
   if (name === 'browser') {
     const quickstart = source.includes('\n## Try a sample export\n')
       ? section(source, 'Try a sample export')
-      : 'Open the [hosted app](https://chopper-1rx.pages.dev/) in desktop Chrome or Edge.';
+      : 'Open the [hosted app](https://chopper.josh-343.workers.dev/) in desktop Chrome or Edge.';
     const requirements = section(source, 'Browser requirements and storage');
     const picker = section(source, 'Choosing an output folder').split('\n\nFor a desktop picker check,')[0];
     const recovery = section(source, 'Checking a hosted export after interruption');

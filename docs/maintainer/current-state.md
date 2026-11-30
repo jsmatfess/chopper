@@ -36,7 +36,7 @@ assembly, and [rollback](release-rollback.md) describes restoration records.
 The final release must identify its own source, packages, checksums, acceptance
 and publication records.
 
-The [hosted app](https://chopper-1rx.pages.dev/) is a separate deployed snapshot.
+The [hosted app](https://chopper.josh-343.workers.dev/) is a separate deployed snapshot.
 This page does not assert its current asset identity or that it contains the
 latest source. Use a deployment receipt and served-asset verification for that claim.
 The former native server/UI and separate evidence-site are retired from current

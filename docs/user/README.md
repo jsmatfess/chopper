@@ -13,7 +13,7 @@ chunks, partitioning, or treatment/control allocation.
 
 ## Use Chopper in your browser
 
-Open the [hosted app](https://chopper-1rx.pages.dev/) in desktop Chrome or Edge
+Open the [hosted app](https://chopper.josh-343.workers.dev/) in desktop Chrome or Edge
 with file and folder access enabled. Your CSV is processed locally in your
 browser. [Try a sample export](../browser.md#try-a-sample-export) to practice
 with synthetic data and check the results.

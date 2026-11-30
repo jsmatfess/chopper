@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { chromium } from '../ui/node_modules/playwright/index.mjs';
 
-const [appOrigin, docsOrigin] = process.argv.slice(2);
-if (!appOrigin) throw new Error('Usage: node scripts/test-hosted-docs-link.mjs APP_ORIGIN [DOCS_ORIGIN]');
+const [appOrigin, docsOrigin, finalDocsOrigin = docsOrigin] = process.argv.slice(2);
+if (!appOrigin) throw new Error('Usage: node scripts/test-hosted-docs-link.mjs APP_ORIGIN [DOCS_ORIGIN [FINAL_DOCS_ORIGIN]]');
 const version = JSON.parse(await readFile(new URL('../ui/package.json', import.meta.url))).version;
 const target = docsOrigin
   ? new URL(`/versions/${version}/`, docsOrigin).href
@@ -40,7 +40,8 @@ try {
       const popup = page.waitForEvent('popup');
       await link.click();
       const opened = await popup;
-      await opened.waitForURL(await link.getAttribute('href'));
+      const { pathname, search, hash } = new URL(await link.getAttribute('href'));
+      await opened.waitForURL(new URL(pathname + search + hash, finalDocsOrigin).href);
       await opened.locator(heading).waitFor();
       await opened.close();
     }

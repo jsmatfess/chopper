@@ -114,6 +114,10 @@ Run commands from the repository root. Current command definitions live in
 those when these examples stop matching. Use the applicable checks for the change;
 documentation-only edits need link/command review, not a full engine build.
 
+The hosted app and operator docs deploy separately to Cloudflare Workers. See
+[hosted app deployment](docs/browser.md#cloudflare-workers) and
+[operator docs publication](docs/maintainer/operator-docs-release.md#publish-after-approval-and-public-release).
+
 For Rust changes:
 
 ```sh

@@ -3,12 +3,12 @@
 [![CSV compatibility, fixture results](https://img.shields.io/badge/CSV_compatibility-fixture_results-blue)](docs/validation.md#csv-compatibility-coverage)
 
 Chopper splits CSV files larger than memory using a native CLI for supported
-64-bit Windows and Linux, or the [hosted browser app](https://chopper-1rx.pages.dev/).
+64-bit Windows and Linux, or the [hosted browser app](https://chopper.josh-343.workers.dev/).
 Both use the Rust engine for ordered pipelines, strict validation, full random
 shuffles and disk-backed processing. macOS source builds are unqualified and
 not a supported release target. There is no native server or native UI.
 
-- [Try in browser](https://chopper-1rx.pages.dev/) with desktop Chrome or Edge.
+- [Try in browser](https://chopper.josh-343.workers.dev/) with desktop Chrome or Edge.
   Follow the [browser sample walkthrough](docs/browser.md#try-a-sample-export)
   to make and verify your first export.
 - [Download the CLI for Windows or Linux](https://github.com/jsmatfess/chopper/releases/tag/v0.6.6).
@@ -30,7 +30,7 @@ Open a terminal in the download directory.
 | --- | --- |
 | Windows x86-64 | `chopper-0.6.6-windows-x86_64.zip`. Use PowerShell. If Windows reports missing MSVC runtime DLLs, install or repair the [Microsoft Visual C++ v14 Redistributable for x64](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist/). |
 | Linux x86-64 | `chopper-0.6.6-linux-x86_64.zip`. Requires glibc 2.34 or later and shell tools including `unzip` and `sha256sum`. Check the host with `uname -m` and `getconf GNU_LIBC_VERSION`. |
-| Hosted | [Desktop Chrome or Edge](docs/user/README.md#use-chopper-in-your-browser) with a secure, cross-origin-isolated page, File System Access, OPFS and Web Locks. Open the [hosted app](https://chopper-1rx.pages.dev/) directly. |
+| Hosted | [Desktop Chrome or Edge](docs/user/README.md#use-chopper-in-your-browser) with a secure, cross-origin-isolated page, File System Access, OPFS and Web Locks. Open the [hosted app](https://chopper.josh-343.workers.dev/) directly. |
 | Other native platforms | macOS is source-only and unqualified. Native release packages are x86-64. |
 
 See [operator support](docs/operator-support.md) for runtime errors, memory and
@@ -170,7 +170,7 @@ This partitions by country, allocates treatment/control groups, and writes
 ZIP-compressed outputs and a manifest into a new `chopped-customers` directory.
 Choose a new output directory in the JSON before running the example again;
 Chopper protects existing destinations. You can also select the sample CSV in
-the [hosted app](https://chopper-1rx.pages.dev/) to explore its columns.
+the [hosted app](https://chopper.josh-343.workers.dev/) to explore its columns.
 
 ## CLI examples
 

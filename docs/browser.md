@@ -19,7 +19,10 @@ browser worker. Its web host serves static assets; it has no CSV upload or
 processing endpoints. No local Chopper executable is needed by hosted users.
 There is no native local server or embedded browser UI.
 
-The public browser app is available at [chopper-1rx.pages.dev](https://chopper-1rx.pages.dev/).
+The public browser app is available at [chopper.josh-343.workers.dev](https://chopper.josh-343.workers.dev/).
+For browser storage created before the migration, open the
+[original Pages app](https://chopper-1rx.pages.dev/) to access that origin's
+temporary workspaces and theme preference.
 The link is a user entry point; this documentation does not assert a current
 deployment identity. Historical deployment evidence is scoped to its recorded
 source, browser and fixtures.
@@ -81,7 +84,7 @@ Open **http://127.0.0.1:8421/**. Browse for an input and an output parent folder
 In about five minutes, you can split a synthetic CSV into three files.
 Your CSV is processed locally in your browser.
 
-1. Open a fresh [hosted app](https://chopper-1rx.pages.dev/) tab in desktop
+1. Open a fresh [hosted app](https://chopper.josh-343.workers.dev/) tab in desktop
    Chrome or Edge. Select **Try a sample** in the top bar to load
    `customers.csv` and set **Maximum rows per CSV** to `5`.
 2. Under **Output directory**, select **Browse**, choose a writable folder
@@ -1318,22 +1321,23 @@ and final frozen assets remain prerequisites for #104; injected File/OPFS handle
 remain separate from #105's actual-dialog/external-filesystem coverage. Existing
 small harness bounds and production WASM guards remain unchanged.
 
-## Cloudflare Pages
+## Cloudflare Workers
 
 Deploy only `ui/dist` after `build:hosted`. The directory includes the `.wasm` binary and `_headers` needed for worker isolation and WebAssembly execution. There are no Functions, databases, or file-storage services to configure.
 
-The CI browser job builds and validates an artifact named `chopper-hosted`. Download/extract it and use Cloudflare Pages Direct Upload, or publish that built directory using Wrangler. For Git integration, arrange the Rust WASI build in CI rather than relying on Cloudflare's default frontend image. Do not publish the native `ui/index.html`/`ui/public` build as the hosted app.
+The CI browser job builds and validates an artifact named `chopper-hosted`.
+Extract the approved artifact to `ui/dist`. Install the pinned Wrangler
+from `docs-site`, authenticate with the account that owns the Worker, and
+deploy from the repository root.
 
-No Cloudflare deployment is performed by the local build scripts.
+```sh
+npm --prefix docs-site ci
+node docs-site/node_modules/wrangler/bin/wrangler.js deploy --config ui/wrangler.json
+```
 
-Before an explicit upload, verify the Pages project and production branch with
-`npx wrangler pages project list --json` and
-`npx wrangler pages deployment list --project-name PROJECT --environment production --json`.
-The local Git branch can differ from the Pages production branch. Publish the
-prepared directory with
-`npx wrangler pages deploy ui/dist --project-name PROJECT --branch PRODUCTION_BRANCH`;
-mark an uncommitted build with `--commit-dirty=true` and retain its source/package
-hashes. See the [Wrangler Pages reference](https://developers.cloudflare.com/workers/wrangler/commands/pages/).
+Record the Worker version ID and source/package hashes. Verify served hashes,
+COOP/COEP, the WASM content type, and a sample export at the public origin.
+See the [Cloudflare Pages to Workers migration guide](https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/).
 The [recorded publication and live Chrome/Edge acceptance](performance.md#validated-current-build-published-to-pages-2026-10-22)
 checks served hashes, input profiling, preparation, capped export and cleanup on
 one small fixture. It does not establish native picker/external-filesystem,

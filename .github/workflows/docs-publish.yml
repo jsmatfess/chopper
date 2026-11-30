@@ -74,14 +74,12 @@ jobs:
       - name: Deploy docs to production
         working-directory: docs-site
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DOCS_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DOCS_WORKERS_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_DOCS_ACCOUNT_ID }}
-          PAGES_PROJECT: ${{ vars.CLOUDFLARE_DOCS_PROJECT }}
         run: |
-          : "${CLOUDFLARE_API_TOKEN:?Cloudflare docs token is required}"
+          : "${CLOUDFLARE_API_TOKEN:?Cloudflare Workers docs token is required}"
           : "${CLOUDFLARE_ACCOUNT_ID:?Cloudflare docs account is required}"
-          : "${PAGES_PROJECT:?Cloudflare docs project is required}"
-          ./node_modules/.bin/wrangler pages deploy dist --project-name "$PAGES_PROJECT" --branch main
+          npm exec -- wrangler deploy
 
   smoke:
     needs: deploy
@@ -104,7 +102,7 @@ jobs:
       - name: Check live docs provenance, deep links and search
         working-directory: docs-site
         env:
-          DOCS_ORIGIN: https://chopper-docs.pages.dev
+          DOCS_ORIGIN: https://chopper-docs.josh-343.workers.dev
         run: |
           curl --fail --silent --show-error --retry 8 --retry-all-errors "$DOCS_ORIGIN/versions.json" --output "$RUNNER_TEMP/docs-live.json"
           cmp dist/versions.json "$RUNNER_TEMP/docs-live.json"
