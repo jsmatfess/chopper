@@ -8,7 +8,7 @@ The generated [CLI reference](../cli-reference.md) still has its native drift
 check. The native binary exports the structured flag descriptions and accepted
 values used by the docs tables and the hosted selectors. The site retains the
 original terminal output under each command. Regenerate both files with
-`python3 scripts/cli-reference.py PATH_TO_CHOPPER` after CLI changes. The site build needs Node.js 22, Git and
+`python3 scripts/cli-reference.py PATH_TO_CHOPPER` after CLI changes. The site build needs Node.js 24, Git and
 Chromium for smoke tests.
 
 ## Qualify the candidate

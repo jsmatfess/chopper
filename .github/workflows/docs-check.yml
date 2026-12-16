@@ -3,6 +3,7 @@ name: Operator docs check
 on:
   pull_request:
     paths:
+      - .nvmrc
       - README.md
       - 'docs/**'
       - 'docs-site/**'
@@ -23,7 +24,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v6
         with:
-          node-version: '22.23.5'
+          node-version-file: .nvmrc
           cache: npm
           cache-dependency-path: docs-site/package-lock.json
       - run: npm ci

@@ -198,7 +198,7 @@ to stderr. See the [Run CLI guide](docs/run-cli.md) and
 
 ## Build the hosted app
 
-Hosted builds require Node.js 22+ and Rust with `wasm32-wasip1`. Follow [browser setup](docs/browser.md#local-development)
+Hosted builds use Node.js 24 (see [.nvmrc](.nvmrc)) and Rust with `wasm32-wasip1`. Follow [browser setup](docs/browser.md#local-development)
 for Windows/Linux prerequisites and commands. Build the WASI engine first, then
 the hosted UI; `npm run build` in `ui/` aliases the hosted build. The local
 static development server is `npm run serve:hosted`. Hosted output is `ui/dist`.

@@ -42,7 +42,7 @@ calibrated shuffle fusion without Analyze. A completed Analyze remains optional.
 
 Use desktop Chrome or Edge. The application requires a secure context (HTTPS or localhost), File System Access, OPFS, Web Locks, and cross-origin isolation. The supplied server and Cloudflare `_headers` configure isolation. Opening `index.html` directly will not work.
 
-Prerequisites are Node.js 22+ and Rust with the `wasm32-wasip1` target.
+Prerequisites are Node.js 24 (see [.nvmrc](../.nvmrc)) and Rust with the `wasm32-wasip1` target.
 The supported release build workflow covers Windows and Linux. WSL is optional.
 Native Windows Rust also needs the Microsoft C++ Build Tools and Windows SDK.
 
